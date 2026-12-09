@@ -1,0 +1,59 @@
+# ==============================================================================
+# Minimal PHP Blog - Apache / LiteSpeed Yapılandırması
+# ==============================================================================
+
+Options -Indexes
+
+# Hassas dosyalara doğrudan erişimi engelle
+<FilesMatch "(^config\.php$|^router\.php$|\.sqlite$|\.db$|\.sql$|\.log$|\.md$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Temel güvenlik başlıkları
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Gzip sıkıştırma (Core Web Vitals hız optimizasyonu)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/xml application/rss+xml application/json image/svg+xml
+</IfModule>
+
+# Statik dosya önbellekleme
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+</IfModule>
+
+# Temiz SEO URL yönlendirmeleri
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # HTTPS yönlendirmesi isterseniz aşağıdaki iki satırın başındaki # işaretini kaldırın:
+    # RewriteCond %{HTTPS} !=on
+    # RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # /app ve /storage klasörlerine dış erişimi kapat
+    RewriteRule ^(app|storage|templates)(/|$) - [F,L,NC]
+
+    # Gerçek dosya veya klasör varsa doğrudan sun (assets, uploads, admin vb.)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Diğer tüm istekleri front controller'a gönder
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>

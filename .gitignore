@@ -1,0 +1,18 @@
+# SQLite veritabanı ve yerel çalışma dosyaları (gizlilik ve güvenlik için hariç)
+storage/*.sqlite
+storage/*.sqlite-wal
+storage/*.sqlite-shm
+storage/*.db
+storage/*.log
+
+# Yüklenen görseller (klasör ve güvenlik .htaccess dosyası korunur)
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep
+
+# İşletim sistemi ve IDE dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

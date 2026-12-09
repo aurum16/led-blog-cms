@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Tema 2: TEKNİK REHBER / DOKÜMANTASYON
+   Net arduvaz/gri zemin, üst arama çubuğu, yan menü ve sabit İçindekiler
+   ========================================================================== */
+
+body.theme-teknik {
+    --bg: #f3f6fa;
+    --surface: #ffffff;
+    --surface-soft: #eef2f7;
+    --text: #0f172a;
+    --text-soft: #475569;
+    --muted: #64748b;
+    --border: #dde5ef;
+    --container-max: 1140px;
+}
+
+/* Yapışkan Kompakt Üst Bar */
+.theme-teknik .site-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+.theme-teknik .header-inner {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+.theme-teknik .site-brand {
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+.theme-teknik .site-brand:hover {
+    text-decoration: none;
+    color: var(--accent);
+}
+.theme-teknik .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+}
+.theme-teknik .site-nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-soft);
+}
+.theme-teknik .site-nav a.is-active,
+.theme-teknik .site-nav a:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+.theme-teknik .header-search input {
+    width: 210px;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--text);
+}
+.theme-teknik .header-search input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+}
+
+/* Ana Sayfa Tanıtım Şeridi */
+.theme-teknik .intro-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 26px;
+}
+.theme-teknik .intro-banner h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+}
+.theme-teknik .intro-banner p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 15px;
+}
+
+/* 2 Sütunlu Ana Sayfa (Akış + Yan Menü) */
+.theme-teknik .layout-with-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+}
+.theme-teknik .post-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.theme-teknik .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    gap: 0;
+    transition: border-color 0.15s ease;
+}
+.theme-teknik .post-card:hover {
+    border-color: var(--accent);
+}
+.theme-teknik .card-thumb-link {
+    flex: 0 0 220px;
+}
+.theme-teknik .card-thumb {
+    width: 100%;
+    height: 100%;
+    min-height: 155px;
+    object-fit: cover;
+}
+.theme-teknik .card-body {
+    padding: 20px 22px;
+    flex: 1;
+}
+.theme-teknik .meta-cat {
+    background: var(--surface-soft);
+    background: color-mix(in srgb, var(--accent) 11%, transparent);
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+.theme-teknik .archive-list .post-card {
+    flex-direction: column;
+}
+.theme-teknik .archive-list .card-thumb-link {
+    flex: none;
+}
+.theme-teknik .archive-list .card-thumb {
+    height: 195px;
+}
+.theme-teknik .card-title {
+    margin: 4px 0 8px;
+    font-size: 19px;
+    line-height: 1.35;
+}
+.theme-teknik .card-title a {
+    color: var(--text);
+}
+.theme-teknik .card-title a:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+.theme-teknik .card-excerpt {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--text-soft);
+    line-height: 1.58;
+}
+
+/* Yan Menü Bileşenleri */
+.theme-teknik .home-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.theme-teknik .side-widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+}
+.theme-teknik .side-widget h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+.theme-teknik .side-widget p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.55;
+}
+.theme-teknik .side-more {
+    font-size: 13.5px;
+    font-weight: 600;
+}
+.theme-teknik .cat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.theme-teknik .cat-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+}
+.theme-teknik .cat-list a:hover {
+    background: var(--surface-soft);
+    color: var(--accent);
+    text-decoration: none;
+}
+.theme-teknik .cat-count {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface-soft);
+    padding: 1px 8px;
+    border-radius: 999px;
+}
+
+/* Yazı Detay: Yapışkan Sağ İçindekiler (TOC) */
+.theme-teknik .article-shell.has-side-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 32px;
+    align-items: start;
+}
+.theme-teknik .article-shell.has-side-toc .article-main {
+    margin: 0;
+    max-width: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 36px;
+}
+.theme-teknik .article-shell:not(.has-side-toc) .article-main {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 36px;
+}
+.theme-teknik .toc-sticky {
+    position: sticky;
+    top: 84px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+}
+.theme-teknik .toc-sidebar a {
+    font-size: 13.5px;
+    display: block;
+    padding: 3px 0;
+}
+
+@media (max-width: 920px) {
+    .theme-teknik .layout-with-sidebar,
+    .theme-teknik .article-shell.has-side-toc {
+        grid-template-columns: 1fr;
+    }
+    .theme-teknik .toc-sidebar {
+        order: -1;
+    }
+    .theme-teknik .toc-sticky {
+        position: static;
+    }
+}
+@media (max-width: 640px) {
+    .theme-teknik .post-card {
+        flex-direction: column;
+    }
+    .theme-teknik .card-thumb-link {
+        flex: none;
+    }
+    .theme-teknik .card-thumb {
+        height: 190px;
+    }
+    .theme-teknik .header-search {
+        width: 100%;
+    }
+    .theme-teknik .header-search input {
+        width: 100%;
+    }
+    .theme-teknik .article-shell .article-main {
+        padding: 20px !important;
+    }
+}

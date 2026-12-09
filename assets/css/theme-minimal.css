@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Tema 3: MİNİMAL OKUMA
+   Saf beyaz zemin, tek sütun okuma akışı, bol boşluk, yüksek tipografik netlik
+   ========================================================================== */
+
+body.theme-minimal {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-soft: #f9fafb;
+    --text: #111111;
+    --text-soft: #4b5563;
+    --muted: #71717a;
+    --border: #ececee;
+    --container-max: 760px;
+}
+
+.theme-minimal .site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+}
+.theme-minimal .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.theme-minimal .site-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+.theme-minimal .site-brand:hover {
+    text-decoration: none;
+    color: var(--accent);
+}
+.theme-minimal .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+.theme-minimal .site-nav a {
+    font-size: 14.5px;
+    color: var(--muted);
+}
+.theme-minimal .site-nav a.is-active,
+.theme-minimal .site-nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* Ana Sayfa Tanıtım */
+.theme-minimal .intro-banner {
+    padding: 10px 0 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 10px;
+}
+.theme-minimal .intro-banner h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 34px);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+.theme-minimal .intro-banner p {
+    margin: 0;
+    font-size: 16.5px;
+    color: var(--text-soft);
+}
+
+/* Tek Sütun Sade Yazı Akışı */
+.theme-minimal .minimal-list {
+    display: flex;
+    flex-direction: column;
+}
+.theme-minimal .minimal-item {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+}
+.theme-minimal .minimal-item:last-child {
+    border-bottom: 0;
+}
+.theme-minimal .minimal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+.theme-minimal .minimal-title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+}
+.theme-minimal .minimal-title a {
+    color: var(--text);
+}
+.theme-minimal .minimal-title a:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+.theme-minimal .minimal-excerpt {
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--text-soft);
+    line-height: 1.65;
+}
+
+/* Arşiv listesini de tek sütuna çek */
+.theme-minimal .archive-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+.theme-minimal .archive-list .post-card {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+.theme-minimal .archive-list .card-thumb {
+    max-height: 240px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+}
+.theme-minimal .archive-list .card-title {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+.theme-minimal .archive-list .card-title a {
+    color: var(--text);
+}
+.theme-minimal .archive-list .card-excerpt {
+    margin: 0;
+    color: var(--text-soft);
+}
+
+.theme-minimal .related-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
