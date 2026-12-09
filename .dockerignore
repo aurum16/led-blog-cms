@@ -1,0 +1,12 @@
+.git
+.gitignore
+.gitattributes
+KURULUM.md
+router.php
+storage/*.sqlite
+storage/*.sqlite-wal
+storage/*.sqlite-shm
+storage/*.db
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep

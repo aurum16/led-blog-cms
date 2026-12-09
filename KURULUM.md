@@ -56,6 +56,20 @@ Aynı altyapıyı birden fazla domainde kullanırken sitelerin birbirinin kopyas
 
 ---
 
+## Out Plane (Docker / PaaS) Kurulumu
+
+Projenin kök dizininde **Out Plane** uyumlu `Dockerfile` hazırdır (`php:8.3-apache`, `gd` + WebP, `pdo_sqlite`, dinamik `$PORT` ve kalıcı disk desteği).
+
+1. Out Plane panelinde **New Application / Deploy from GitHub** ile `led-blog-cms` deponuzu seçin.
+2. **Build Method:** `Dockerfile` (otomatik algılanır), **Port:** `8080` (Public HTTP).
+3. **Çok Önemli — Kalıcı Disk (Persistent Volume) Ekleyin:**
+   * Uygulama ayarlarından **Persistent Volume** ekleyin ve bağlama yolunu (Mount Path) **`/data`** yapın.
+   * Instance sayısını **`1`** olarak bırakın (SQLite tek disk üzerinde çalışır).
+   * Sistem `/data` klasörünü otomatik algılar; veritabanını (`/data/storage/blog.sqlite`) ve yüklenen görselleri (`/data/uploads`) kalıcı diske bağlar. Böylece yeniden deploy ettiğinizde yazılarınız ve resimleriniz **silinmez**.
+4. Deploy tamamlandıktan sonra domaininizi bağlayın (HTTPS otomatik açılır) ve `https://siteniz.com/admin/` üzerinden ilk kurulumu yapın.
+
+---
+
 ## Yedekleme
 
 Sistemin tüm verisi yalnızca iki yerdedir:
